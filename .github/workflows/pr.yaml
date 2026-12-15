@@ -40,7 +40,7 @@ jobs:
 
       - name: Test
         run: |
-          dotnet test "${{ env.NAME }}"
+          dotnet test Jellyfin.Plugin.Wholphin.Tests/Jellyfin.Plugin.Wholphin.Tests.csproj
 
       - name: Build
         run: |
