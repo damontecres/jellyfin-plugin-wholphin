@@ -121,7 +121,11 @@ public class WholphinController : ControllerBase
         var row = WholphinPlugin
             .Instance!.Configuration.HomeConfig.HomePageSettings?.Rows.OfType<ByParent>()
             .FirstOrDefault(r => r.ParentId == parentId && HasRange(r) && IsActive(r));
-        if (row is null || libraryManager.GetItemById<BaseItem>(parentId, auth.User) is null)
+        if (
+            row is null
+            || parentId == Guid.Empty
+            || libraryManager.GetItemById<BaseItem>(parentId, auth.User) is null
+        )
         {
             return new QueryResult<BaseItemDto>();
         }
@@ -158,7 +162,10 @@ public class WholphinController : ControllerBase
             return null;
         }
 
-        var parent = libraryManager.GetItemById<BaseItem>(row.ParentId, user);
+        var parent =
+            row.ParentId == Guid.Empty
+                ? null
+                : libraryManager.GetItemById<BaseItem>(row.ParentId, user);
         return parent is null
             ? null
             : new CustomEndpoint
